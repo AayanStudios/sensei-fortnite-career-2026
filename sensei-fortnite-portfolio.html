@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Competitive Fortnite career portfolio for Sensei.">
+  <title>Sensei — Fortnite Career Portfolio</title>
+  <style>
+    :root {
+      --ink: #0d1220;
+      --muted: #5c667c;
+      --line: rgba(13, 18, 32, .12);
+      --paper: #f5f6fa;
+      --white: #ffffff;
+      --violet: #5948f4;
+      --purple: #8b42f5;
+      --aqua: #20e1d2;
+      --shadow: 0 18px 55px rgba(20, 25, 45, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+      color: #c8c4ff; font-size: .74rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 18px var(--aqua); }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: 650px; padding: 30px 0 82px;
+      color: var(--white); background: #101524;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 87% 14%, rgba(32, 225, 210, .30), transparent 19%),
+        radial-gradient(circle at 67% 78%, rgba(139, 66, 245, .56), transparent 30%),
+        linear-gradient(120deg, #101524 20%, #171b3f 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 62vw; height: 62vw; max-width: 790px; max-height: 790px;
+      right: -21vw; bottom: -38vw; border: 1px solid rgba(255,255,255,.12); border-radius: 50%;
+      box-shadow: 0 0 0 60px rgba(255,255,255,.025), 0 0 0 120px rgba(255,255,255,.02);
+    }
+    nav, .hero-grid { position: relative; z-index: 1; }
+    nav { display: flex; align-items: center; justify-content: space-between; }
+    .mark { color: var(--white); font-size: .9rem; font-weight: 850; letter-spacing: .12em; text-decoration: none; }
+    .mark span { color: var(--aqua); }
+    .tag { padding: 7px 11px; border: 1px solid rgba(255,255,255,.24); border-radius: 100px; color: #e8e9ff; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 48px; padding-top: 116px; }
+    h1 { margin: 0; max-width: 700px; font-size: clamp(4.2rem, 11vw, 8.5rem); font-weight: 900; letter-spacing: -.08em; line-height: .82; }
+    h1 em { color: var(--aqua); font-style: normal; }
+    .hero-copy { max-width: 550px; margin: 27px 0 0; color: #d5d7e9; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .identity { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .identity span { padding: 9px 13px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.13); border-radius: 5px; color: #f6f6ff; font-size: .81rem; font-weight: 700; }
+    .identity b { color: var(--aqua); }
+    .record-card {
+      padding: 27px; background: rgba(12, 17, 33, .64); border: 1px solid rgba(255,255,255,.18); border-radius: 15px;
+      backdrop-filter: blur(12px); box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    }
+    .record-card h2 { margin: 0 0 21px; color: #bfc2dd; font-size: .71rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .record { padding: 18px 0; border-top: 1px solid rgba(255,255,255,.13); }
+    .record strong { display: block; color: var(--white); font-size: 1.75rem; line-height: 1; letter-spacing: -.04em; }
+    .record p { margin: 7px 0 0; color: #c5c8dd; font-size: .85rem; }
+
+    main { padding: 92px 0; }
+    section { margin-bottom: 104px; }
+    .section-label { margin: 0 0 11px; color: var(--violet); font-size: .75rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.55rem); font-weight: 850; letter-spacing: -.055em; line-height: .98; }
+    .intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .intro p { margin: 4px 0 0; max-width: 690px; color: var(--muted); font-size: 1.08rem; }
+
+    .achievement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 37px; }
+    .achievement { min-height: 205px; padding: 27px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 0 rgba(13,18,32,.02); }
+    .achievement-num { display: block; margin-bottom: 39px; color: var(--violet); font-size: 2.7rem; font-weight: 900; letter-spacing: -.08em; line-height: .8; }
+    .achievement h3 { margin: 0 0 7px; font-size: 1.08rem; letter-spacing: -.03em; }
+    .achievement p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .timeline { position: relative; margin-top: 42px; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 4px; width: 1px; background: #bdb8fa; }
+    .milestone { position: relative; display: grid; grid-template-columns: 230px 1fr; gap: 40px; padding: 0 0 39px; }
+    .milestone::before { content: ""; position: absolute; top: 5px; left: -29px; width: 9px; height: 9px; background: var(--violet); border: 3px solid var(--paper); border-radius: 50%; }
+    .milestone:last-child { padding-bottom: 0; }
+    .milestone time { color: var(--ink); font-size: .85rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+    .milestone h3 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -.03em; }
+    .milestone p { margin: 0; color: var(--muted); }
+
+    .approach { padding: 53px; color: white; background: #151936; border-radius: 16px; overflow: hidden; position: relative; }
+    .approach::after { content: "POSITION"; position: absolute; right: -10px; bottom: -66px; color: rgba(255,255,255,.035); font-size: 9rem; font-weight: 900; letter-spacing: -.1em; }
+    .approach > * { position: relative; z-index: 1; }
+    .approach h2 { max-width: 540px; }
+    .approach p { max-width: 600px; margin: 21px 0 0; color: #c9cce2; font-size: 1.08rem; }
+    .traits { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .traits span { padding: 9px 13px; border: 1px solid rgba(255,255,255,.22); border-radius: 100px; color: #f6f6ff; font-size: .78rem; font-weight: 750; }
+
+    footer { padding: 76px 0 32px; background: #0d1120; color: var(--white); }
+    .footer-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 42px; align-items: end; }
+    footer h2 { max-width: 600px; font-size: clamp(2.6rem, 5vw, 4.6rem); }
+    footer h2 span { color: var(--aqua); }
+    .contact-box { padding: 25px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; }
+    .contact-box p { margin: 0 0 12px; color: #aeb4ce; font-size: .74rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.13); }
+    .contact-row span { color: #adb3cf; font-size: .83rem; }
+    .contact-row strong { color: white; font-size: .9rem; }
+    .contact-row a { color: var(--aqua); font-size: .9rem; font-weight: 800; text-decoration: none; }
+    .copyright { margin: 68px 0 0; color: #747b9a; font-size: .72rem; }
+
+    @media (max-width: 730px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .hero { min-height: 0; padding-bottom: 52px; }
+      .hero-grid, .intro, .footer-grid { grid-template-columns: 1fr; gap: 31px; }
+      .hero-grid { padding-top: 75px; }
+      h1 { font-size: clamp(4rem, 23vw, 6.7rem); }
+      .record-card { max-width: 450px; }
+      main { padding: 67px 0; }
+      section { margin-bottom: 72px; }
+      .achievement-grid { grid-template-columns: 1fr; }
+      .achievement { min-height: 0; }
+      .achievement-num { margin-bottom: 25px; }
+      .milestone { grid-template-columns: 1fr; gap: 7px; }
+      .approach { padding: 33px 25px; }
+      footer { padding-top: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav>
+        <a class="mark" href="#top">SENSEI<span>.</span></a>
+        <span class="tag">FORTNITE CAREER PORTFOLIO</span>
+      </nav>
+      <div class="hero-grid" id="top">
+        <div>
+          <p class="eyebrow">Retired Competitive Player</p>
+          <h1>SEN<em>SEI</em></h1>
+          <p class="hero-copy">A competitive Fortnite journey built through ranked progression, tournament performance, and the ability to adapt through changing chapters and metas.</p>
+          <div class="identity">
+            <span>EPIC ID&nbsp; <b>Sensei</b></span>
+            <span>RANKED BATTLE ROYALE</span>
+            <span>FAST FORTNITE EDITOR</span>
+          </div>
+        </div>
+        <aside class="record-card" aria-label="Career record">
+          <h2>Career Record</h2>
+          <div class="record">
+            <strong>Champion</strong>
+            <p>Peak rank in Ranked Battle Royale</p>
+          </div>
+          <div class="record">
+            <strong>Top 5</strong>
+            <p>Fortnite tournament placement</p>
+          </div>
+          <div class="record">
+            <strong>Ch. 4 — Ch. 7</strong>
+            <p>Competitive experience across multiple eras</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <p class="section-label">Profile</p>
+        <h2>A complete competitive arc.</h2>
+      </div>
+      <p>Sensei is a retired Fortnite player and fast Fortnite editor with a competitive background spanning multiple chapters. Starting in Chapter 4 Season 3, the career continued through Chapter 5, resumed in Chapter 6 Season 1, and concluded in Chapter 7 Season 3. The journey reflects consistency, adaptability, and experience in high-pressure competitive environments.</p>
+    </section>
+
+    <section>
+      <p class="section-label">Competitive Achievements</p>
+      <h2>Performance that holds up.</h2>
+      <div class="achievement-grid">
+        <article class="achievement">
+          <span class="achievement-num">01</span>
+          <h3>Champion Rank</h3>
+          <p>Reached Champion in Ranked Battle Royale through sustained competitive progression.</p>
+        </article>
+        <article class="achievement">
+          <span class="achievement-num">02</span>
+          <h3>Top 5 Placement</h3>
+          <p>Earned a top-five finish in a Fortnite tournament setting.</p>
+        </article>
+        <article class="achievement">
+          <span class="achievement-num">03</span>
+          <h3>Multi-Chapter Experience</h3>
+          <p>Maintained performance across changing chapters, systems, and metas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Career Timeline</p>
+      <h2>Built across the game’s evolution.</h2>
+      <div class="timeline">
+        <article class="milestone">
+          <time>Chapter 4 · Season 3</time>
+          <div><h3>Competitive foundations</h3><p>Started playing Fortnite and developed a focused approach to Battle Royale competition.</p></div>
+        </article>
+        <article class="milestone">
+          <time>Chapter 5</time>
+          <div><h3>Active progression</h3><p>Built deeper experience through ranked play and tournament environments.</p></div>
+        </article>
+        <article class="milestone">
+          <time>Break period</time>
+          <div><h3>Pause from competition</h3><p>Stepped away from the game during a period affected by server issues and related frustrations.</p></div>
+        </article>
+        <article class="milestone">
+          <time>Chapter 6 · Season 1</time>
+          <div><h3>Competitive return</h3><p>Returned to Fortnite and resumed competitive play with renewed focus.</p></div>
+        </article>
+        <article class="milestone">
+          <time>Chapter 7 · Season 3</time>
+          <div><h3>Retirement</h3><p>Concluded the Fortnite competitive journey after a career defined by growth and resilience.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach">
+      <p class="eyebrow">Playstyle</p>
+      <h2>Controlled. Adaptable. Composed.</h2>
+      <p>Sensei’s game is rooted in smart decision-making, strong positioning, and remaining calm under pressure. This measured approach supported both steady ranked progression and tournament performance.</p>
+      <div class="traits"><span>Strategic positioning</span><span>Composure under pressure</span><span>Meta adaptability</span><span>Fast Fortnite editor</span><span>Ranked consistency</span></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="eyebrow">Legacy</p>
+          <h2>Progression made the <span>difference.</span></h2>
+        </div>
+        <div class="contact-box">
+          <p>Contact</p>
+          <div class="contact-row"><span>Epic ID</span><strong>Sensei</strong></div>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Sensei · Fortnite Career Portfolio</p>
+    </div>
+  </footer>
+</body>
+</html>
